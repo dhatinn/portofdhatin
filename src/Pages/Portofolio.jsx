@@ -316,10 +316,10 @@ export default function FullWidthTabs() {
                     data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
                   >
                     <CardProject
-                      Img={project.Img}
-                      Title={project.Title}
-                      Description={project.Description}
-                      Link={project.Link}
+                      Img={project.img ?? project.Img}
+                      Title={project.title ?? project.Title}
+                      Description={project.description ?? project.Description}
+                      Link={project.link ?? project.Link}
                       id={project.id}
                     />
                   </div>

@@ -1,32 +1,67 @@
 import { useState } from 'react'
 import { supabase } from "../supabase";
 import { useNavigate } from 'react-router-dom'
-import { Mail, Lock, LogIn, Sparkles, Eye, EyeOff } from 'lucide-react'
+import { Mail, Lock, LogIn, Sparkles, Eye, EyeOff, UserPlus } from 'lucide-react'
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [username, setUsername] = useState('')
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [isSignUp, setIsSignUp] = useState(false)
   const navigate = useNavigate()
 
-  const handleLogin = async (e) => {
+  const handleAuth = async (e) => {
     e.preventDefault()
     setLoading(true)
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) { alert(error.message); setLoading(false); return }
 
-    const { data: profile } = await supabase
-      .from('profiles').select('role').eq('id', data.user.id).single()
+    try {
+      if (isSignUp) {
+        // Sign Up
+        const { data: authData, error: authError } = await supabase.auth.signUp({
+          email,
+          password,
+        })
 
-    if (profile?.role !== 'admin') {
-      alert('Access denied')
-      await supabase.auth.signOut()
+        if (authError) throw authError
+
+        // Create profile
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .insert([
+            {
+              id: authData.user.id,
+              username,
+              role: 'admin',
+            },
+          ])
+
+        if (profileError) throw profileError
+
+        alert('Admin account created! Please check your email to verify.')
+      } else {
+        // Sign In
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+        if (error) throw error
+
+        const { data: profile } = await supabase
+          .from('profiles').select('role').eq('id', data.user.id).single()
+
+        if (profile?.role !== 'admin') {
+          await supabase.auth.signOut()
+          throw new Error('Access denied - not an admin')
+        }
+
+        navigate('/dashboard')
+      }
+    } catch (error) {
+      alert(error.message)
+    } finally {
       setLoading(false)
-      return
     }
-    navigate('/dashboard')
   }
+
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
@@ -41,12 +76,33 @@ export default function Login() {
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
                 <span className="text-indigo-300 text-xs font-medium">Admin Portal</span>
               </div>
-              <h1 className="text-3xl font-bold text-white">Welcome Back</h1>
-              <p className="text-gray-400 text-sm">Sign in to manage your portfolio</p>
+              <h1 className="text-3xl font-bold text-white">
+                {isSignUp ? 'Create Admin Account' : 'Welcome Back'}
+              </h1>
+              <p className="text-gray-400 text-sm">
+                {isSignUp ? 'Sign up to create your admin account' : 'Sign in to manage your portfolio'}
+              </p>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={handleAuth} className="space-y-4">
+              {isSignUp && (
+                <div className="space-y-1.5">
+                  <label className="text-xs text-gray-400 uppercase tracking-wider">Username</label>
+                  <div className="flex items-center bg-white/8 border border-white/15 rounded-xl overflow-hidden focus-within:border-indigo-500/60 transition-colors">
+                    <UserPlus className="w-4 h-4 text-gray-500 ml-4 shrink-0" />
+                    <input
+                      type="text"
+                      placeholder="admin"
+                      value={username}
+                      onChange={e => setUsername(e.target.value)}
+                      required
+                      className="w-full bg-transparent px-3 py-3 text-gray-100 placeholder-gray-500 text-sm outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="space-y-1.5">
                 <label className="text-xs text-gray-400 uppercase tracking-wider">Email</label>
                 <div className="flex items-center bg-white/8 border border-white/15 rounded-xl overflow-hidden focus-within:border-indigo-500/60 transition-colors">
@@ -96,12 +152,22 @@ export default function Login() {
                     <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
-                      <span className="relative text-sm font-medium text-white">Sign In</span>
+                      <span className="relative text-sm font-medium text-white">{isSignUp ? 'Create Account' : 'Sign In'}</span>
                       <LogIn className="relative w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform duration-300" />
                     </>
                   )}
                 </div>
               </button>
+
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setIsSignUp(!isSignUp)}
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  {isSignUp ? 'Already have an account? Sign In' : 'Need admin account? Sign Up'}
+                </button>
+              </div>
             </form>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
@@ -84,12 +85,12 @@ const Navbar = () => {
                             onClick={(e) => scrollToSection(e, "#Home")}
                             className="text-xl font-bold bg-gradient-to-r from-[#a855f7] to-[#6366f1] bg-clip-text text-transparent"
                         >
-                            Ekizr
+                            Dhatin
                         </a>
                     </div>
         
                     {/* Desktop Navigation */}
-                    <div className="hidden md:block">
+                    <div className="hidden md:flex items-center space-x-6">
                         <div className="ml-8 flex items-center space-x-8">
                             {navItems.map((item) => (
                                 <a
@@ -165,6 +166,12 @@ const Navbar = () => {
                             {item.label}
                         </a>
                     ))}
+                    <Link
+                        to="/login"
+                        className="block w-full px-4 py-3 rounded-full text-center bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white text-lg font-medium hover:opacity-90 transition"
+                    >
+                        Login
+                    </Link>
                 </div>
             </div>
         </nav>

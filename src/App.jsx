@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import React, { useState, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
@@ -103,6 +103,12 @@ function App() {
             }
           />
         </Routes>
+        <Link
+          to="/login"
+          className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-[#3730a3] text-center text-2xl leading-[3.5rem] shadow-[0_10px_30px_rgba(79,70,229,0.35)] transition-transform duration-200 hover:-translate-y-1 hover:scale-110 hover:bg-[#4f46e5] active:scale-95"
+        >
+          🐱
+        </Link>
       </BrowserRouter>
     </HelmetProvider>
   );

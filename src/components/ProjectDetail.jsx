@@ -129,15 +129,19 @@ const ProjectDetails = () => {
     const storedProjects = JSON.parse(localStorage.getItem("projects")) || [];
     // Cari project berdasarkan slug yang di-generate dari Title
     const selectedProject = storedProjects.find(
-      (p) => toSlug(p.Title) === slug,
+      (p) => toSlug(p.Title || p.title) === slug,
     );
 
     if (selectedProject) {
       const enhancedProject = {
         ...selectedProject,
-        Features: selectedProject.Features || [],
-        TechStack: selectedProject.TechStack || [],
-        Github: selectedProject.Github || "https://github.com/EkiZR",
+        Title: selectedProject.Title || selectedProject.title || "Untitled Project",
+        Description: selectedProject.Description || selectedProject.description || "",
+        Img: selectedProject.Img || selectedProject.img || "",
+        Link: selectedProject.Link || selectedProject.link || "#",
+        Github: selectedProject.Github || selectedProject.github || "https://github.com/EkiZR",
+        Features: selectedProject.Features || selectedProject.features || [],
+        TechStack: selectedProject.TechStack || selectedProject.tech_stack || [],
       };
       setProject(enhancedProject);
     }

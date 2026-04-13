@@ -79,9 +79,9 @@ const PAUSE_DURATION = 2000;
 const WORDS = ["Network & Telecom Student", "Tech Enthusiast"];
 const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/EkiZR", label: "GitHub Profile" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/ekizr/", label: "LinkedIn Profile" },
-  { icon: Instagram, link: "https://www.instagram.com/ekizr_/?hl=id", label: "Instagram Profile" }
+  { icon: Github, link: "https://github.com/dhatinn", label: "GitHub Profile" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/dhatin", label: "LinkedIn Profile" },
+  { icon: Instagram, link: "https://www.instagram.com/ffe1nn/", label: "Instagram Profile" }
 ];
 
 const Home = () => {
@@ -140,7 +140,7 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Eki Zulfar Rachman — Frontend Web Developer</title>
+        <title>Dhatin Nuril Arsandy — Frontend Web Developer</title>
         <meta name="description" content="Website resmi Eki Zulfar Rachman, Front-End Web Developer. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan." />
      <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://ekizr.com" />
@@ -152,13 +152,13 @@ const Home = () => {
           {
             "@context": "https://schema.org",
             "@type": "Person",
-            "name": "Eki Zulfar Rachman",
+            "name": "Dhatin Nuril Arsandy",
             "jobTitle": "Frontend Developer",
-            "url": "https://ekizr.com",
+            "url": "https://dhatin.com",
             "sameAs": [
-              "https://github.com/EkiZR",
-              "https://www.linkedin.com/in/ekizr/",
-              "https://www.instagram.com/ekizr_/"
+              "https://github.com/dhatinn",
+              "https://www.linkedin.com/in/dhatin",
+              "https://www.instagram.com/ffe1nn/"
             ]
           }
         `}</script>
